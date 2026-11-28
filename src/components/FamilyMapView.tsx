@@ -3,18 +3,7 @@ import { select } from 'd3-selection';
 import 'd3-transition';
 import { zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Compass,
-  Crosshair,
-  Layers,
-  Maximize2,
-  Minus,
-  Plus,
-  Search,
-  Sparkles,
-  UserPlus,
-  X
-} from 'lucide-react';
+import { Plus, Search, UserPlus, X } from 'lucide-react';
 import { computeFamilyMapLayout } from '../utils/layoutEngine';
 import { PersonAvatar } from './PersonAvatar';
 import type { Person, Relationship, ResolvedKinship } from '../types/family';
@@ -553,66 +542,6 @@ export const FamilyMapView: React.FC<FamilyMapViewProps> = ({
           </button>
         </div>
       </div>
-
-      {/* Bottom Centered Helper Panel: stays at exact screen center (50vw) by default, never overlapping drawer */}
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        data-ui-overlay="true"
-        style={{
-          left: selectedPersonId
-            ? drawerExpanded
-              ? 'min(50vw, calc(100vw - 68vw - 145px))'
-              : 'min(50vw, calc(100vw - 520px - 145px))'
-            : '50vw'
-        }}
-        className="fixed bottom-5 -translate-x-1/2 z-40 liquid-glass rounded-[22px] p-1.5 flex items-center gap-1 whitespace-nowrap transition-[left] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-      >
-        <button
-          type="button"
-          onClick={() => handleZoomStep(1.25)}
-          title="Yaxınlaşdır"
-          className="p-2.5 rounded-2xl text-[#F5F5F5] hover:bg-white/10 hover:text-[#F0DDA9] transition-colors cursor-pointer"
-        >
-          <Plus className="w-4 h-4" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => handleZoomStep(0.8)}
-          title="Uzaqlaşdır"
-          className="p-2.5 rounded-2xl text-[#F5F5F5] hover:bg-white/10 hover:text-[#F0DDA9] transition-colors cursor-pointer"
-        >
-          <Minus className="w-4 h-4" />
-        </button>
-
-        <div className="w-[1px] h-5 bg-white/10 mx-0.5" />
-
-        <button
-          type="button"
-          onClick={handleFocusSelected}
-          title="Seçilmiş şəxsi fokusla"
-          className="px-3.5 py-2 rounded-2xl text-xs font-medium text-[#F5F5F5] hover:bg-white/10 hover:text-[#F0DDA9] flex items-center gap-1.5 transition-colors cursor-pointer"
-        >
-          <Crosshair className="w-4 h-4 text-[#D6B66D]" />
-          <span>Fokus</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setShowBands((v) => !v)}
-          title="Təbəqə xətlərini göstər və ya gizlət"
-          className={`px-3.5 py-2 rounded-2xl text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
-            showBands
-              ? 'text-[#F0DDA9] bg-[#D6B66D]/16 border border-[#D6B66D]/35'
-              : 'text-[#999BA3] hover:text-[#F5F5F5] hover:bg-white/10'
-          }`}
-        >
-          <Layers className="w-4 h-4 text-[#D6B66D]" />
-          <span>Təbəqə</span>
-        </button>
-      </motion.div>
     </div>
   );
 };
