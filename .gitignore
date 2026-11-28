@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+tsconfig.tsbuildinfo
+scripts/setup-git.ps1
+scripts/github-upload.ps1
+*.log
+.DS_Store
+Thumbs.db
