@@ -400,7 +400,7 @@ export function resolveAllKinships(
   };
 
   // 0. Root user
-  assign(effectiveRoot.id, 'Özü (Mərkəz)', 'Mərkəz profil', 'center', 0, true, 0);
+  assign(effectiveRoot.id, 'Mən', 'Mərkəz profil', 'center', 0, true, 0);
 
   // 1. Direct parents
   const rootParents = g.parentsOf(effectiveRoot.id);

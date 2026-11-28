@@ -348,7 +348,7 @@ export const AddRelativeModal: React.FC<AddRelativeModalProps> = ({
               >
                 {people.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.firstName} {p.lastName} {p.isRoot ? '(Mərkəz)' : ''}
+                    {p.firstName} {p.lastName} {p.isRoot ? '(Mən)' : ''}
                   </option>
                 ))}
               </select>
